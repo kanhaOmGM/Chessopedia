@@ -1,0 +1,463 @@
+@import "tailwindcss";
+
+@theme {
+  /* Lichess Dark Mode Core Palette */
+  --color-bg: #161512;
+  --color-surface: #262421;
+  --color-surface-alt: #1c1a17;
+  --color-panel: #262421;
+  --color-border: #3c3934;
+  --color-border-strong: #45423d;
+  --color-line: #3c3934;
+
+  /* Text Hierarchy */
+  --color-ink: #bababa;
+  --color-ink-strong: #ffffff;
+  --color-mute: #8c8a88;
+
+  /* Action & Semantic Accents */
+  --color-primary: #3692e7;
+  --color-primary-hover: #4da3f5;
+  --color-success: #629924;
+  --color-success-hover: #72b12b;
+  --color-danger: #cc3333;
+  --color-danger-hover: #df4242;
+  --color-warning: #d59120;
+  --color-warning-hover: #e5a438;
+
+  /* Typography */
+  --font-sans: "Noto Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Noto Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Crisp Flat Geometry & Minimal Depth */
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-ui: 3px;
+  --shadow-panel: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--color-ink-strong);
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Fixed Minimalist Top Navigation Bar */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    height: 52px;
+    background-color: #161512;
+    border-bottom: 1px solid #2c2925;
+  }
+
+  .topbar-link {
+    display: inline-flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.13s ease, border-color 0.13s ease;
+  }
+
+  .topbar-link:hover {
+    color: var(--color-ink-strong);
+  }
+
+  .topbar-link-active {
+    color: var(--color-ink-strong);
+    border-bottom-color: var(--color-primary);
+  }
+
+  /* Lichess-Style Sub-Navigation Phase & Bracket Filter Tabs */
+  .subnav-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+  }
+
+  .subnav-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.13s ease, background-color 0.13s ease, border-color 0.13s ease;
+  }
+
+  .subnav-tab:hover {
+    color: var(--color-ink-strong);
+    background-color: rgba(60, 57, 52, 0.35);
+  }
+
+  .subnav-tab-active {
+    color: var(--color-ink-strong);
+    border-bottom-color: var(--color-primary);
+    background-color: rgba(54, 146, 231, 0.08);
+  }
+
+  /* Surface / Card / Panel */
+  .panel {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--color-ink-strong);
+  }
+
+  /* Video & Playlist Card */
+  .video-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.13s ease;
+  }
+
+  .video-card:hover {
+    border-color: #5b5750;
+  }
+
+  .thumb-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface-alt);
+  }
+
+  .thumb-badge {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    background-color: rgba(22, 21, 18, 0.92);
+    border: 1px solid rgba(69, 66, 61, 0.9);
+    border-radius: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Form Controls */
+  .field {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: var(--color-ink);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    transition: border-color 0.13s ease, color 0.13s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-mute);
+  }
+
+  .field:hover {
+    border-color: #524e48;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    color: var(--color-ink-strong);
+  }
+
+  select.field {
+    cursor: pointer;
+    padding-right: 8px;
+  }
+
+  textarea.field {
+    height: auto;
+    min-height: 84px;
+    padding: 8px 10px;
+    resize: vertical;
+  }
+
+  /* Standard / Neutral Lichess Button */
+  .btn-lichess,
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    background-color: #322f2b;
+    background-image: linear-gradient(to bottom, #3c3934, #2d2a26);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.13s ease, color 0.13s ease, border-color 0.13s ease;
+  }
+
+  .btn-lichess:hover,
+  .btn:hover {
+    background-color: #413e38;
+    background-image: linear-gradient(to bottom, #48443e, #37342f);
+    border-color: #5a5650;
+    color: var(--color-ink-strong);
+  }
+
+  .btn-lichess:active,
+  .btn:active {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-lichess:disabled,
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-lichess-active {
+    background-color: rgba(54, 146, 231, 0.18);
+    background-image: none;
+    border-color: var(--color-primary);
+    color: var(--color-ink-strong);
+  }
+
+  /* Primary Action Button (Blue) */
+  .btn-lichess-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    background-color: var(--color-primary);
+    background-image: linear-gradient(to bottom, #3f99ec, #2f83d2);
+    color: #ffffff;
+    border: 1px solid #2b78bf;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.13s ease, border-color 0.13s ease;
+  }
+
+  .btn-lichess-primary:hover {
+    background-color: var(--color-primary-hover);
+    background-image: linear-gradient(to bottom, #54a8f6, #3d92e0);
+    border-color: #3d92e0;
+    color: #ffffff;
+  }
+
+  .btn-lichess-primary:active {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Success / Confirm Button (Green) */
+  .btn-lichess-green {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    background-color: var(--color-success);
+    background-image: linear-gradient(to bottom, #6ca828, #588a20);
+    color: #ffffff;
+    border: 1px solid #4e7a1c;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.13s ease, border-color 0.13s ease;
+  }
+
+  .btn-lichess-green:hover {
+    background-color: var(--color-success-hover);
+    background-image: linear-gradient(to bottom, #78b92e, #629924);
+    border-color: #629924;
+    color: #ffffff;
+  }
+
+  .btn-lichess-green:active {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-lichess-green:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* Compact Icon-Only Action Button */
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.13s ease, color 0.13s ease;
+  }
+
+  .btn-icon:hover {
+    background-color: var(--color-border);
+    color: var(--color-ink-strong);
+  }
+
+  .btn-icon:active {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Compact Flat Metadata Tag (no pills) */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 21px;
+    padding: 0 7px;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 3px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-alt);
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  .tag-primary {
+    border-color: rgba(54, 146, 231, 0.45);
+    background-color: rgba(54, 146, 231, 0.12);
+    color: #7cc0fa;
+  }
+
+  .tag-success {
+    border-color: rgba(98, 153, 36, 0.5);
+    background-color: rgba(98, 153, 36, 0.14);
+    color: #98cc55;
+  }
+
+  .tag-warning {
+    border-color: rgba(213, 145, 32, 0.5);
+    background-color: rgba(213, 145, 32, 0.14);
+    color: #ebb24e;
+  }
+
+  /* Flat Progress Bar */
+  .lichess-progress {
+    width: 100%;
+    height: 8px;
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .lichess-progress-fill {
+    height: 100%;
+    background-color: var(--color-success);
+    transition: width 0.2s ease;
+  }
+
+  /* Dense Key-Value Rows */
+  .stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 14px;
+    border-bottom: 1px solid #322f2b;
+    font-size: 13px;
+  }
+
+  .stat-row:last-child {
+    border-bottom: none;
+  }
+}
