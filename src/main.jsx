@@ -41,7 +41,6 @@ function App() {
   const [category, setCategory] = useState('')
   const [selectedOpening, setSelectedOpening] = useState('')
   const [format, setFormat] = useState('')
-  const [seriesOnly, setSeriesOnly] = useState('')
   const [channel, setChannel] = useState('')
   const [instructor, setInstructor] = useState('')
   const [q, setQ] = useState('')
@@ -79,7 +78,7 @@ function App() {
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(PAGE_STEP)
-  }, [category, selectedOpening, format, seriesOnly, channel, instructor, q])
+  }, [category, selectedOpening, format, channel, instructor, q])
 
   useEffect(() => {
     setLadderVisible(PAGE_STEP)
@@ -112,12 +111,11 @@ function App() {
     () =>
       all.filter(r => {
         if (format && r.resource_type !== format) return false
-        if (seriesOnly && r.series !== seriesOnly) return false
         if (channel && r.channel !== channel) return false
         if (instructor && r.instructor !== instructor) return false
         return matches(r, q)
       }),
-    [all, format, seriesOnly, channel, instructor, q]
+    [all, format, channel, instructor, q]
   )
 
   const filteredVideos = useMemo(
@@ -136,14 +134,13 @@ function App() {
   const ladderPct = ladderItems.length ? Math.round((ladderDone / ladderItems.length) * 100) : 0
 
   const hasFilter = Boolean(
-    category || selectedOpening || format || seriesOnly || channel || instructor || q.trim()
+    category || selectedOpening || format || channel || instructor || q.trim()
   )
 
   const clearFilters = () => {
     setCategory('')
     setSelectedOpening('')
     setFormat('')
-    setSeriesOnly('')
     setChannel('')
     setInstructor('')
     setQ('')
@@ -342,25 +339,12 @@ function App() {
                     <button
                       key={label}
                       type="button"
-                      onClick={() => {
-                        setFormat(val)
-                        if (val === '') setSeriesOnly('')
-                      }}
-                      className={`btn-lichess ${format === val && !seriesOnly ? 'btn-lichess-active' : ''}`}
+                      onClick={() => setFormat(val)}
+                      className={`btn-lichess ${format === val ? 'btn-lichess-active' : ''}`}
                     >
                       {label}
                     </button>
                   ))}
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSeriesOnly(prev => (prev === 'Short & Sweet' ? '' : 'Short & Sweet'))
-                    }
-                    className={`btn-lichess ${seriesOnly === 'Short & Sweet' ? 'btn-lichess-active' : ''}`}
-                  >
-                    Short & Sweet
-                  </button>
                 </div>
 
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_minmax(0,1.4fr)_auto]">

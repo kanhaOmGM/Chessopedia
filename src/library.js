@@ -115,10 +115,6 @@ export function getOpeningClubNames(items) {
   return groupByOpening(items).map(g => g.name)
 }
 
-export function getShortAndSweet(items) {
-  return items.filter(item => item.series === 'Short & Sweet')
-}
-
 export function getInstructors(items) {
   const counts = new Map()
   for (const item of items) {
